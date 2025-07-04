@@ -149,15 +149,6 @@ struct WebView: UIViewRepresentable {
         return webView
     }
     
-    func communicateSafeAreaBounds(bounds: UIEdgeInsets) {
-        let arg: [String: Any] = [
-            "top": bounds.top,
-            "bottom": bounds.bottom
-        ]
-        print("arg: \(arg)")
-        callJavaScriptFunction(functionName: "eventNativeSafeAreaBoundsUpdated", parameter: arg)
-    }
-    
     func reload() {
         webView.load(URLRequest(url: url))
     }
@@ -171,16 +162,6 @@ struct WebView: UIViewRepresentable {
         webView.uiDelegate = context.coordinator
         webView.navigationDelegate = context.coordinator
         return webView
-    }
-    
-    func sendNotificationUpdateToReact(enabled: Bool, timeScheduledAt: String, permissionGranted: Bool) {
-        let arg: [String: Any] = [
-            "enabled": enabled,
-            "timeScheduledAt": timeScheduledAt,
-            "permissionGranted": permissionGranted
-        ]
-        print("arg: \(arg)")
-        callJavaScriptFunction(functionName: "eventNativeNotificationSettingsUpdated", parameter: arg)
     }
     
     func redraw() {
@@ -219,54 +200,9 @@ struct WebView: UIViewRepresentable {
 
 class Coordinator: NSObject, WKScriptMessageHandler, WKUIDelegate, WKNavigationDelegate {
     var parent: WebView
-    var safariViewController: SFSafariViewController?
-    var safariURL: URL?
     
     init(_ parent: WebView) {
         self.parent = parent
-    }
-    
-    func findTopViewController() -> UIViewController? {
-        let keyWindow = UIApplication.shared.connectedScenes
-            .filter { $0.activationState == .foregroundActive }
-            .map { $0 as? UIWindowScene }
-            .compactMap { $0 }
-            .first?.windows
-            .filter { $0.isKeyWindow }
-            .first
-        
-        var topController = keyWindow?.rootViewController
-        
-        while let presentedViewController = topController?.presentedViewController {
-            topController = presentedViewController
-        }
-        
-        return topController
-    }
-    
-    func dismissSafari() {
-        safariViewController?.dismiss(animated: true)
-    }
-    
-    @objc func openSafariView() {
-        //        guard let parentVC = parent.parentController, let safariURL = safariURL else { return }
-        guard let parentVC = findTopViewController(), let safariURL = safariURL else { return }
-        
-        // Initialize and present Safari View Controller
-        var configuration = SFSafariViewController.Configuration()
-        //        configuration.
-        safariViewController = SFSafariViewController(url: safariURL, configuration: configuration)
-        safariViewController?.delegate = self
-        if let safariVC = safariViewController {
-            let containerVC = UIViewController()
-            containerVC.addChild(safariVC)
-            safariVC.view.autoresizingMask = [ .flexibleWidth, .flexibleHeight ]
-            safariVC.view.frame = containerVC.view.frame
-            containerVC.view.addSubview(safariVC.view)
-            safariVC.didMove(toParent: containerVC)
-            
-            parentVC.present(containerVC, animated: true, completion: nil)
-        }
     }
     
     func webView(_ webView: WKWebView, decideMediaCapturePermissionsFor origin: WKSecurityOrigin,
@@ -301,11 +237,5 @@ class Coordinator: NSObject, WKScriptMessageHandler, WKUIDelegate, WKNavigationD
             }
 
         }
-    }
-}
-
-extension Coordinator: SFSafariViewControllerDelegate {
-    func safariViewControllerDidFinish(_ controller: SFSafariViewController) {
-        controller.dismiss(animated: true, completion: nil)
     }
 }
