@@ -1,0 +1,48 @@
+# Xcode
+*.xcworkspace
+*.xcuserdata
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# CocoaPods
+Pods/
+Podfile.lock
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+# It is recommended to not store the screenshots in the git repo
+*/fastlane/report.xml
+*/fastlane/Preview.html
+*/fastlane/screenshots
+
+# Derived data
+DerivedData/
+
+# Xcode cache
+xcuserdata
+
+# User interface state
+*.xcuserstate
+
+# IDE data store
+*.DS_Store
+
+# Build generated directories
+*.app
+*.app.dSYM
+*.ipa
+*.xcodeproj/project.xcworkspace/xcuserdata/*
+
+# breakpoints and debugging
+*.xcdebugger/
+
+# User preferences
+*.mode1v3
+*.mode2v3
+*.perspectivev3

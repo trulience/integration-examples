@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Trulience Echo Avatar IFrame</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        width: 100%;
+      }
+      body {
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+      }
+      iframe {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe
+      id="iframeId"
+      src="https://www.trulience.com/avatar/8477155200058083618?hideChatInput=true"
+      allow="camera; microphone; fullscreen; accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+    <button
+      id="helloBtn"
+      style="position: absolute; top: 20px; left: 20px; z-index: 10"
+    >
+      Call Native helloFromJavascript
+    </button>
+    <script>
+      // Send chat message to iframe
+      const sendChatMessage = (message) => {
+        const dataToSend = { command: "trl-chat", message: message };
+        const iframe = document.getElementById("iframeId");
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(dataToSend, "*");
+        }
+      };
+
+      // Native-to-Web: Swift calls sendMessage
+      window.NativeBridge = {
+        sendMessage: function ({ message }) {
+          sendChatMessage(message);
+        },
+      };
+
+      // Web-to-Native: JS calls helloFromJavascript (handled by Swift)
+      const IOSNativeHandler = window.webkit?.messageHandlers;
+
+      const callNativeIOSFunction = (func, message) => {
+        console.log(`Calling IOSNativeHandler.[${func}].`);
+        if (!IOSNativeHandler?.[func]) {
+          console.log(`IOSNativeHandler.[${func}] does not exist.`);
+          return false;
+        }
+        try {
+          const stringifiedMessage =
+            typeof message === "object" ? JSON.stringify(message) : message;
+          IOSNativeHandler[func].postMessage(stringifiedMessage);
+          console.log(`IOSNativeHandler.[${func}] posted.`);
+        } catch (err) {
+          console.error("Error while calling iOS native function", err);
+          return false;
+        }
+        return true;
+      };
+
+      function helloFromJavascript() {
+        const msg = { text: "Hello from JavaScript" };
+        callNativeIOSFunction("helloFromJavascript", msg);
+      }
+
+      document
+        .getElementById("helloBtn")
+        .addEventListener("click", helloFromJavascript);
+    </script>
+  </body>
+</html>
