@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trulience + VAPI Integration
 
-## Getting Started
+Next.js example integrating Trulience Avatars with the VAPI AI platform.
 
-First, run the development server:
+## Setup
 
+1. Copy the example environment file:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Configure your `.env.local` with the required values:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+# Vapi Configuration
+NEXT_PUBLIC_VAPI_PUBLIC_KEY=your_vapi_public_key
+NEXT_PUBLIC_VAPI_ASSISTANT_ID=your_vapi_assistant_id
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Trulience Configuration
+NEXT_PUBLIC_TRULIENCE_SDK_URL=https://trulience.com/sdk/trulience.sdk.js
+NEXT_PUBLIC_TRULIENCE_TOKEN=your_trulience_token
+```
 
-## Learn More
+**Where to find these values:**
+- **VAPI Public Key & Assistant ID**: Get from your [VAPI dashboard](https://vapi.ai/)
+- **Trulience Token**: Available under *Account* at [trulience.com](https://www.trulience.com)
 
-To learn more about Next.js, take a look at the following resources:
+3. Install dependencies and run:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-## Deploy on Vercel
+## What This Example Does
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This integration connects a Trulience avatar with VAPI's AI assistant platform, enabling voice-powered interactions with a visual avatar interface.
