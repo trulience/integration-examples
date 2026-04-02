@@ -15,7 +15,7 @@ do_exit() {
 }
 
 
-cd /home/ubuntu/ASSETS/BUILD/public-apps
+cd /home/ubuntu/BUILD/public-apps
 
 lock(){
   if [ -f ~/APPSBUILD.lock ]; then
