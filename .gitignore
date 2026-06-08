@@ -1,1 +1,4 @@
 .DS_Store
+
+# local AWS recovery artifacts (not for repo)
+.aws-recovery/

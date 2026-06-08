@@ -11,9 +11,9 @@
     "@trulience/react-sdk": "^1.0.97",
     "@vapi-ai/web": "^2.4.0",
     "lucide-react": "^0.544.0",
-    "next": "15.5.4",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "next": "15.5.19",
+    "react": "19.1.8",
+    "react-dom": "19.1.8"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
